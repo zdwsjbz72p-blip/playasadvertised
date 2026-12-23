@@ -34,6 +34,38 @@
     if (framed) { get.target = '_blank'; get.rel = 'noopener'; }
   }
 
+  // Anonymous counts: one per visit, one per store tapped. The ID is random for each page load and never saved,
+  // so visits can't be linked to a person. No cookies. Our own checks (?qa) and automated browsers go in as test data.
+  const visit = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  const test = framed || navigator.webdriver || q.has('qa') || !/playasadvertised\.com$/.test(location.hostname);
+  const count = (type, extra) => {
+    try {
+      fetch('https://nom.telemetrydeck.com/v2/namespace/com.asadvertised/', {
+        method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify([{
+          appID: 'AF8302EC-2421-4F27-8113-232E40061B31', clientUser: visit, sessionID: visit, type, isTestMode: test,
+          payload: { 'Site.campaign': c, 'Site.device': isIOS ? 'ios' : isAndroid ? 'android' : 'computer', ...extra }
+        }])
+      }).catch(() => {});
+    } catch (e) { /* counting must never break the page */ }
+  };
+  const arrived = () => {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', arrived);
+    count('Site.visit');
+  };
+  document.addEventListener('visibilitychange', arrived);
+  arrived();
+  const tapped = new Set();
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    const store = !a ? '' : a.hostname === 'apps.apple.com' ? 'app_store' : a.hostname === 'play.google.com' ? 'google_play' : '';
+    if (!store || tapped.has(store)) return;
+    tapped.add(store);
+    count('Site.storeTap', { 'Site.store': store });
+  });
+
   // Clips play only while on screen.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ad = document.getElementById('ad');
