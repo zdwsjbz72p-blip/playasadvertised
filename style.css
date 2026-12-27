@@ -36,6 +36,15 @@ h1 em{display:block;font-style:normal;color:var(--gold)}
 .game .count{font:400 1.3rem/1.2 Lilita,sans-serif}
 .game video{width:100%;border-radius:18px}
 .plus{background:#5fb4f5}
+.air{background:#ffb35c}
+.crease{background:#f6ecd6}
+.crew{background:#35206b;color:var(--cream);padding:4.5rem 0}
+.crew h2{font-size:clamp(2.7rem,11.5vw,5rem);color:var(--gold)}
+.crew .intro{font-size:1.3rem;font-weight:700;margin-top:1rem;max-width:40ch}
+.crew ul{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.6rem}
+.crew li{max-width:44ch}
+.crew li b{display:block;font:400 1.6rem/1.2 Lilita,sans-serif;margin-bottom:.25rem}
+.crew a{color:inherit}
 .latch{background:#35206b;color:var(--cream)}
 .latch h2,.chain h2{color:var(--gold)}
 .sting{background:#c9efff}
@@ -77,6 +86,8 @@ footer a{color:var(--cream);display:inline-block;padding:.65rem 1.4rem .65rem 0}
   .game p{font-size:1.35rem}
   .game h2{font-size:clamp(3rem,6vw,4.75rem)}
   .fair{padding:7rem 0}
+  .crew{padding:6rem 0}
+  .crew ul{grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3rem}
   .fair ul{grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3rem}
   .end .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 2.5rem}
   .end h2{margin:0;font-size:clamp(3rem,6vw,5rem)}
